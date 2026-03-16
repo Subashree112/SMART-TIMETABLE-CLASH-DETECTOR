@@ -1,0 +1,42 @@
+# Implementation Plan - Smart Timetable Management System
+
+## Overview
+A web-based system to manage university department timetables, featuring automatic clash detection (Teacher, Room, Timing) and PDF export functionality.
+
+## 1. Database Schema (MySQL)
+- **Teachers**: `id`, `name`, `email`, `department`
+- **Rooms**: `id`, `name`, `capacity`, `type` (Theory/Lab)
+- **Sections**: `id`, `year` (1-4), `section_name` (A-D)
+- **Subjects**: `id`, `code`, `name`, `year`
+- **TimetableEntries**: `id`, `teacher_id`, `room_id`, `section_id`, `subject_id`, `day_of_week`, `start_time`, `end_time`
+
+## 2. Backend Architecture (Java/Spring Boot)
+- **Entities**: JPA entities for the schema above.
+- **Repositories**: Standard CRUD interfaces.
+- **Service Layer**:
+    - `ClashDetectionService`: Logic to check if a teacher, room, or section is already occupied in a given time slot.
+    - `TimetableService`: CRUD operations and complex queries for viewing year-wise/section-wise schedules.
+    - `PdfExportService`: Generates professional PDF timetables using OpenPDF.
+- **Controllers**:
+    - `ApiControllers`: REST endpoints for data management.
+    - `ViewController`: Serves the SPA (Single Page Application) or individual pages.
+
+## 3. Frontend Design (Modern & Premium)
+- **Aesthetic**: Glassmorphism, dark/light mode support, vibrant accent colors.
+- **Components**:
+    - **Dashboard**: Overview of current sessions.
+    - **Timetable Grid**: Drag-and-drop or interactive slot selection.
+    - **Clash Indicator**: Real-time visual feedback when a scheduling conflict occurs.
+    - **Reports**: Filterable views by year/section/teacher.
+
+## 4. Features
+- **Clash Detection**: Prevents overlapping schedules for teachers, rooms, and student sections.
+- **Multi-Year Support**: Handles 4 years with 4 sections each (16 distinct groups).
+- **PDF Export**: One-click download of the generated timetable.
+
+## 5. Timeline
+1. Database Setup & Entity Mapping
+2. Core Logic (Clash Detection)
+3. API Endpoints
+4. Frontend Skeleton & Modern Styling
+5. PDF Integration & Final Polish

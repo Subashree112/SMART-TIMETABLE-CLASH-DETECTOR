@@ -1,0 +1,6 @@
+@echo off
+echo Starting Smart Timetable Management System...
+echo Ensuring MySQL is running is your responsibility.
+echo Running with Maven...
+mvn spring-boot:run
+pause
